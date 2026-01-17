@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.template.loader import render_to_string
 
 from .models import Laptop
@@ -36,3 +36,12 @@ def create_laptop(request):
         data.save()
         return redirect('home')
     return render(request, 'create_laptop.html')
+
+def delete_laptop(request, laptop_id):
+    laptop = get_object_or_404(Laptop, id=laptop_id)
+
+    if request.method == "POST":
+        laptop.delete()
+        return redirect('home')
+
+    return redirect('detail', laptop_id=laptop_id)
